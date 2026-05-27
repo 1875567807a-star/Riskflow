@@ -1,0 +1,44 @@
+# Python
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments and secrets
+.env
+backend/.env
+backend/.venv/
+.runtime/
+
+# Local databases and runtime uploads
+backend/*.db
+backend/data/*.db
+backend/uploads/original/*
+backend/uploads/review/*
+backend/uploads/video/*
+backend/uploads/reports/*
+backend/uploads/temp/*
+!backend/uploads/original/.gitkeep
+!backend/uploads/review/.gitkeep
+!backend/uploads/video/.gitkeep
+!backend/uploads/reports/.gitkeep
+!backend/uploads/temp/.gitkeep
+
+# Model backups are duplicated local artifacts. Keep the primary model only.
+backend/models/archive/
+
+# Frontend dependencies and build output
+frontend/node_modules/
+frontend/dist/
+frontend/.npm-deps.sha256
+
+# Local test/debug artifacts
+.playwright-mcp/
+output/
+tmp/
+/*.png
+/*.jpg
+/*.jpeg
+/*.docx

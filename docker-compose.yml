@@ -1,0 +1,28 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: ai-safety-backend
+    environment:
+      DATABASE_URL: sqlite:////data/safety_platform.db
+      FRONTEND_ORIGIN: http://localhost:8080
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-4.1-mini}
+      YOLO_MODEL_PATH: ${YOLO_MODEL_PATH:-}
+      YOLO_CONF_THRESHOLD: ${YOLO_CONF_THRESHOLD:-0.25}
+    volumes:
+      - ./backend/uploads:/app/uploads
+      - ./backend/data:/data
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: ai-safety-frontend
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
